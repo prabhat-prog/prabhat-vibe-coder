@@ -1,74 +1,161 @@
 <!-- commit-city:start -->
-![Commit City, a 28-day skyline of GitHub contributions](city.svg)
+![Algorithm Forest, a 28-day GitHub activity landscape](forest.svg)
 
-**5 contributions** · **1 active days** · [Repositories ↗](https://github.com/prabhat-prog?tab=repositories)
+**6 contributions** · 1 active day · Longest run in this window · 1 day
 
-Each foreground building represents one day, oldest on the left. Open a week for exact counts.
+Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.
+
+[Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
+
+## Sorting lab
+
+Five trees start in the order **4, 2, 5, 1, 3**. Which algorithm moves the shortest tree to the front in its first swap? Open a trail to watch.
 
 <details>
-<summary>☀️ See the city at sunrise</summary>
+<summary>Watch bubble sort</summary>
 
-![Sunrise over the same 28 days](city-day.svg)
+![Bubble sort animation, ending at 1 2 3 4 5](forest-bubble.svg)
+
+Adjacent trees swap when the taller one is on the left. The first swap gives **2, 4, 5, 1, 3**. This input takes **6 swaps**.
 
 </details>
 
 <details>
-<summary><b>29 Nov – 05 Dec</b> · 5 contributions</summary>
+<summary>Watch insertion sort</summary>
 
-| [29 Sun](https://github.com/prabhat-prog?tab=overview&from=2026-11-29&to=2026-11-29) | [30 Mon](https://github.com/prabhat-prog?tab=overview&from=2026-11-30&to=2026-11-30) | [01 Tue](https://github.com/prabhat-prog?tab=overview&from=2026-12-01&to=2026-12-01) | [02 Wed](https://github.com/prabhat-prog?tab=overview&from=2026-12-02&to=2026-12-02) | [03 Thu](https://github.com/prabhat-prog?tab=overview&from=2026-12-03&to=2026-12-03) | [04 Fri](https://github.com/prabhat-prog?tab=overview&from=2026-12-04&to=2026-12-04) | [05 Sat](https://github.com/prabhat-prog?tab=overview&from=2026-12-05&to=2026-12-05) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+![Insertion sort animation, ending at 1 2 3 4 5](forest-insertion.svg)
 
-</details>
-
-<details>
-<summary><b>22 Nov – 28 Nov</b> · 0 contributions</summary>
-
-| [22 Sun](https://github.com/prabhat-prog?tab=overview&from=2026-11-22&to=2026-11-22) | [23 Mon](https://github.com/prabhat-prog?tab=overview&from=2026-11-23&to=2026-11-23) | [24 Tue](https://github.com/prabhat-prog?tab=overview&from=2026-11-24&to=2026-11-24) | [25 Wed](https://github.com/prabhat-prog?tab=overview&from=2026-11-25&to=2026-11-25) | [26 Thu](https://github.com/prabhat-prog?tab=overview&from=2026-11-26&to=2026-11-26) | [27 Fri](https://github.com/prabhat-prog?tab=overview&from=2026-11-27&to=2026-11-27) | [28 Sat](https://github.com/prabhat-prog?tab=overview&from=2026-11-28&to=2026-11-28) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+Each new tree moves left until it fits the sorted group. This version uses adjacent swaps. Its first swap gives **2, 4, 5, 1, 3**. This input takes **6 swaps**.
 
 </details>
 
 <details>
-<summary><b>15 Nov – 21 Nov</b> · 0 contributions</summary>
+<summary>Watch selection sort</summary>
 
-| [15 Sun](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) | [16 Mon](https://github.com/prabhat-prog?tab=overview&from=2026-11-16&to=2026-11-16) | [17 Tue](https://github.com/prabhat-prog?tab=overview&from=2026-11-17&to=2026-11-17) | [18 Wed](https://github.com/prabhat-prog?tab=overview&from=2026-11-18&to=2026-11-18) | [19 Thu](https://github.com/prabhat-prog?tab=overview&from=2026-11-19&to=2026-11-19) | [20 Fri](https://github.com/prabhat-prog?tab=overview&from=2026-11-20&to=2026-11-20) | [21 Sat](https://github.com/prabhat-prog?tab=overview&from=2026-11-21&to=2026-11-21) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+![Selection sort animation, ending at 1 2 3 4 5](forest-selection.svg)
+
+**This one.** It finds the minimum in the unsorted group and swaps it into the first free position. The first swap gives **1, 2, 5, 4, 3**. This input takes **2 swaps**.
+
+</details>
+
+## Projects
+
+<details>
+<summary>CropWise · Comparing market offers</summary>
+
+A farmer gets ₹100 more per quintal on a ten-quintal sale, but the extra trip costs ₹1,200. The nearer buyer leaves the farmer ₹200 ahead.
+
+[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/cropwise)
 
 </details>
 
 <details>
-<summary><b>08 Nov – 14 Nov</b> · 0 contributions</summary>
+<summary>TraceDoc · Reviewing document differences</summary>
 
-| [08 Sun](https://github.com/prabhat-prog?tab=overview&from=2026-11-08&to=2026-11-08) | [09 Mon](https://github.com/prabhat-prog?tab=overview&from=2026-11-09&to=2026-11-09) | [10 Tue](https://github.com/prabhat-prog?tab=overview&from=2026-11-10&to=2026-11-10) | [11 Wed](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) | [12 Thu](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) | [13 Fri](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) | [14 Sat](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+A certificate issue date and an application submission date describe different events. A reviewer needs context before flagging the difference.
+
+[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)
 
 </details>
-
-## Selected team projects
-
-**[CropWise ↗](https://github.com/prabhatkashyap1001-lgtm/cropwise)** · Compare what farmers keep after market costs.
 
 <details>
-<summary>When does the higher offer lose?</summary>
-
-For 10 quintals, an extra ₹100 per quintal earns ₹1,000. If the trip costs ₹1,200 more, the nearer market still wins by ₹200.
-
-</details>
-
-**[TraceDoc ↗](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)** · Review document differences in context.
+<summary>Developer terminal · Open commands</summary>
 
 <details>
-<summary>When can two different dates both be correct?</summary>
+<summary><code>whoami</code></summary>
 
-A submission date and an issue date describe different events. Checking whether they must match is the first step before flagging a discrepancy.
+Prabhat Kashyap · Computer science student
 
 </details>
 
-<sub>GitHub contribution calendar · Updated daily in UTC</sub>
+<details>
+<summary><code>skills</code></summary>
+
+C++ · Python · JavaScript · HTML · CSS · Git
+
+</details>
+
+<details>
+<summary><code>practice</code></summary>
+
+[Codeforces problemset](https://codeforces.com/problemset) · [LeetCode problems](https://leetcode.com/problemset/)
+
+</details>
+
+
+
+</details>
+
+## Activity
+
+2026-11-08 to 2026-12-05 UTC · GitHub contribution calendar
+
+<details>
+<summary>11 Nov – 17 Nov · 0 contributions</summary>
+
+- [Wed 11 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) · 0 contributions
+- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
+- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
+- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
+- [Sun 15 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) · 0 contributions
+- [Mon 16 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-16&to=2026-11-16) · 0 contributions
+- [Tue 17 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-17&to=2026-11-17) · 0 contributions
+
+</details>
+
+<details>
+<summary>10 Nov – 16 Nov · 0 contributions</summary>
+
+- [Tue 10 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-10&to=2026-11-10) · 0 contributions
+- [Wed 11 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) · 0 contributions
+- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
+- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
+- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
+- [Sun 15 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) · 0 contributions
+- [Mon 16 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-16&to=2026-11-16) · 0 contributions
+
+</details>
+
+<details>
+<summary>09 Nov – 15 Nov · 0 contributions</summary>
+
+- [Mon 09 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-09&to=2026-11-09) · 0 contributions
+- [Tue 10 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-10&to=2026-11-10) · 0 contributions
+- [Wed 11 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) · 0 contributions
+- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
+- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
+- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
+- [Sun 15 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) · 0 contributions
+
+</details>
+
+<details>
+<summary>08 Nov – 14 Nov · 0 contributions</summary>
+
+- [Sun 08 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-08&to=2026-11-08) · 0 contributions
+- [Mon 09 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-09&to=2026-11-09) · 0 contributions
+- [Tue 10 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-10&to=2026-11-10) · 0 contributions
+- [Wed 11 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) · 0 contributions
+- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
+- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
+- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
+
+</details>
+
+<details>
+<summary>Switch scenery · Commit City at night</summary>
+
+![Animated night skyline](city.svg)
+
+</details>
+
+<details>
+<summary>Switch scenery · Commit City at sunrise</summary>
+
+![Animated sunrise skyline](city-day.svg)
+
+</details>
+
 <!-- commit-city:end -->
 
 # prabhat-vibe-coder
