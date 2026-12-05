@@ -1,0 +1,164 @@
+name: Commit City
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+  push:
+    paths: ['.github/workflows/city.yml']
+permissions:
+  contents: write
+concurrency:
+  group: commit-city
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'prabhat-prog/prabhat-prog' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the skyline and update the profile
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          import json, os, random, urllib.request, math
+          from html import escape
+          user='prabhat-prog'
+          base='https://github.com/'+user
+          today=datetime.now(timezone.utc).date()
+          dates=[today-timedelta(days=i) for i in reversed(range(28))]
+          query='query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'
+          req=urllib.request.Request('https://api.github.com/graphql',json.dumps(dict(query=query,variables={'u':user})).encode(),{'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','User-Agent':'commit-city'})
+          with urllib.request.urlopen(req,timeout=30) as r: data=json.load(r)
+          if data.get('errors'): raise RuntimeError('GitHub did not return a complete calendar')
+          weeks=data['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+          bydate={d['date']:int(d['contributionCount']) for w in weeks for d in w['contributionDays']}
+          counts=[bydate[d.isoformat()] for d in dates]
+          def date(d):return d.strftime('%d %b')
+          def url(d):return f'{base}?tab=overview&from={d}&to={d}'
+          def rect(x,y,w,h,c):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
+          def label(x,y,s,size,color='#fff0da',extra=''):
+              return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" {extra}>{escape(str(s))}</text>'
+          def svg(w,h,title,body):
+              return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="DejaVu Sans Mono,monospace" role="img"><title>{escape(title)}</title>{body}</svg>'
+          rng=random.Random(93)
+          pick=rng.choice
+          s="""<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10112d"/><stop offset=".46" stop-color="#372660"/><stop offset=".73" stop-color="#cb526d"/><stop offset="1" stop-color="#ffb16e"/></linearGradient><clipPath id="frame"><rect width="1200" height="510" rx="20"/></clipPath></defs>
+          <style>@keyframes ride{from{transform:translateX(-430px)}to{transform:translateX(1220px)}}@keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:no-preference){#train{animation:ride 17s linear infinite;animation-delay:-8s}.glow{animation:blink 3s ease-in-out infinite}}</style>
+          <g clip-path="url(#frame)"><rect width="1200" height="510" fill="url(#sky)"/>"""
+          for i in range(190):
+              x=rng.randrange(1200);y=rng.randrange(290)
+              if x<740 and y<205:continue
+              s+=rect(x,y,2,2,pick(['#9979c9','#fff5c5','#bb88ac']))
+          for i in range(-16,17):
+              w=round(math.sqrt(17**2-i*i))*5
+              if i>5 and i%3==0:continue
+              s+=rect(1004-w,153+i*5,w*2,5,'#ffe3a1' if i<5 else '#ffad79')
+          for x,y in [(808,160),(1060,185),(690,224),(30,227),(330,211)]:
+              s+=rect(x,y,130,5,'#a95883')+rect(x+32,y-6,62,6,'#a95883')
+          s+=label(46,55,'PRABHAT KASHYAP   /   @prabhat-prog',22,'#ffb18f')
+          s+=label(38,144,'Commit City',91,extra='font-weight="bold" letter-spacing="-6"')
+          s+=label(46,189,'28 DAYS   /   '+(date(dates[0]).upper()+' – '+date(today).upper()+' UTC'),20,'#e2cefc')
+          for layer,c in enumerate(['#75406a','#482958','#2a2145']):
+              for x in range(-8,1200,26):
+                  y=rng.randrange(248+layer*22,355+layer*12)
+                  s+=rect(x,y,31,446-y,c)+rect(x+6,y-9,14,9,c)
+                  if rng.random()<.24:s+=rect(x+14,y-30,2,28,c)
+                  for a in range(3):
+                      for b in range(5):
+                          if rng.random()<.25:s+=rect(x+5+a*7,y+6+b*10,3,4,'#bc6d92')
+          colors=['#ff9981','#f6ca73','#85e0e5','#c6a3ff']
+          for i,n in enumerate(counts):
+              x=16+i*42;c=colors[i//7];floors=2+round(10*math.log1p(n)/math.log1p(max(1,max(counts))))
+              y=419-floors*14
+              s+=rect(x,y,36,434-y,'#100f25')+rect(x,y,36,3,c if n else '#69577d')+rect(x+7,y-7,20,7,'#171328')
+              if n and i%3==0:s+=rect(x+17,y-26,2,22,'#20172d')+'<g class="glow">'+rect(x+16,y-28,4,4,'#ff6b78')+'</g>'
+              for row in range(floors):
+                  for col in range(3):
+                      lit=n and ((row*7+col*5+i)%11 < 4+min(6,n))
+                      s+=rect(x+5+col*10,y+8+row*14,6,7,c if lit else '#302544')
+          s+=rect(0,427,1200,83,'#0e0e20')+rect(0,428,1200,3,'#dc867a')
+          s+='<g id="train" transform="translate(365 0)">'
+          for j in range(4):
+              x=j*99
+              s+=rect(x,405,96,20,'#ffe0b5')+rect(x,420,96,5,'#ff654e')
+              for k in range(7):s+=rect(x+5+k*13,409,9,8,'#302449')
+          s+='</g>'
+          for i in range(4):
+              x=32+i*296
+              s+=rect(x,459,11,11,colors[i])+label(x+22,471,date(dates[i*7])+' / '+str(sum(counts[i*7:i*7+7])),19)
+          s+='</g>'
+          night=svg(1200,510,'Commit City. One building per day, oldest on the left. Weekly totals below.',s)
+          day=night
+          for before,after in {'#10112d':'#8cd3ee','#372660':'#ffe6bd','#cb526d':'#ffc18d','#75406a':'#c57d68','#482958':'#866481','#2a2145':'#514667','#ffb18f':'#19253f','#e2cefc':'#19253f','#9979c9':'#97d7eb','#ffad79':'#ff9a44'}.items():
+              day=day.replace(before,after)
+          day=day.replace('fill="#fff0da" font-size="91"','fill="#19253f" font-size="91"')
+          Path('city.svg').write_text(night)
+          Path('city-day.svg').write_text(day)
+          start='<!-- commit-city:start -->'
+          end='<!-- commit-city:end -->'
+          md=f'''{start}
+          ![Commit City, a 28-day skyline of GitHub contributions](city.svg)
+
+          **{sum(counts)} contributions** · **{sum(n>0 for n in counts)} active days** · [Repositories ↗]({base}?tab=repositories)
+
+          Each foreground building represents one day, oldest on the left. Open a week for exact counts.
+
+          <details>
+          <summary>☀️ See the city at sunrise</summary>
+
+          ![Sunrise over the same 28 days](city-day.svg)
+
+          </details>
+
+          '''
+          for i in reversed(range(4)):
+              a=i*7
+              md+=f'<details>\n<summary><b>{date(dates[a])} – {date(dates[a+6])}</b> · {sum(counts[a:a+7])} contributions</summary>\n\n'
+              md+='| '+' | '.join(f'[{d.day:02d} {d.strftime("%a")}]({url(d)})' for d in dates[a:a+7])+' |\n'
+              md+='|'+':---:|'*7+'\n| '+' | '.join(str(n) for n in counts[a:a+7])+' |\n\n</details>\n\n'
+          md+='''## Selected team projects
+
+          **[CropWise ↗](https://github.com/prabhatkashyap1001-lgtm/cropwise)** · Compare what farmers keep after market costs.
+
+          <details>
+          <summary>When does the higher offer lose?</summary>
+
+          For 10 quintals, an extra ₹100 per quintal earns ₹1,000. If the trip costs ₹1,200 more, the nearer market still wins by ₹200.
+
+          </details>
+
+          **[TraceDoc ↗](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)** · Review document differences in context.
+
+          <details>
+          <summary>When can two different dates both be correct?</summary>
+
+          A submission date and an issue date describe different events. Checking whether they must match is the first step before flagging a discrepancy.
+
+          </details>
+
+          <sub>GitHub contribution calendar · Updated daily in UTC</sub>
+          '''+end
+          p=Path('README.md')
+          old=p.read_text() if p.exists() else ''
+          if old.strip()=='## Hi there 👋': old=''
+          if start in old or end in old:
+              if old.count(start)!=1 or old.count(end)!=1 or old.index(start)>old.index(end):
+                  raise ValueError('Check the commit-city markers in README.md')
+              old=old[:old.index(start)]+md+old[old.index(end)+len(end):]
+          elif old.strip() in ('','# prabhat-prog'):
+              old=md+'\n'
+          else:
+              old=md+'\n\n'+old
+          p.write_text(old)
+
+      - name: Save changed profile files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md city.svg city-day.svg
+          git diff --cached --quiet || git commit -m "Refresh Commit City"
+          git push
