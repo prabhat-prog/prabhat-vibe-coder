@@ -1,4 +1,4 @@
-name: Commit City
+name: Algorithm Forest
 on:
   workflow_dispatch:
   schedule:
@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Draw the skyline and update the profile
+      - name: Draw the forest and update the repository
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -98,59 +98,138 @@ jobs:
           day=day.replace('fill="#fff0da" font-size="91"','fill="#19253f" font-size="91"')
           Path('city.svg').write_text(night)
           Path('city-day.svg').write_text(day)
+          # The foreground alone encodes data. Mountains and distant trees are scenery.
+          def pine(x,y,w,h,light,shade):
+              return f'<g transform="translate({x} {y}) scale({w/40:.4f} {h/100:.4f})">'+rect(-2,-24,4,24,shade)+f'<path fill="{light}" d="M0 -100L-10 -68H-5L-15 -46H-8L-20 -18L0 -22L20 -18L8 -46H15L5 -68H10Z"/><path fill="{shade}" d="M0 -100V-22L20 -18L8 -46H15L5 -68H10Z"/></g>'
+
+          def forest():
+              r=random.Random(37)
+              art="""<defs>
+              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102c42"/><stop offset=".55" stop-color="#326469"/><stop offset=".85" stop-color="#ffb87a"/><stop offset="1" stop-color="#ffe7aa"/></linearGradient>
+              <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#579695"/><stop offset="1" stop-color="#102e3c"/></linearGradient>
+              <radialGradient id="halo"><stop stop-color="#ffd88d" stop-opacity=".6"/><stop offset="1" stop-color="#ffd88d" stop-opacity="0"/></radialGradient>
+              <clipPath id="frame"><rect width="1200" height="530" rx="20"/></clipPath></defs>
+              <style>@keyframes drift{to{transform:translate(110px,-14px)}}@keyframes float{50%{transform:translate(5px,-12px);opacity:.3}}@media(prefers-reduced-motion:no-preference){.birds{animation:drift 16s ease-in-out infinite alternate}.fly{animation:float 4s ease-in-out infinite}}</style>
+              <g clip-path="url(#frame)"><rect width="1200" height="350" fill="url(#sky)"/>
+              <circle cx="920" cy="188" r="184" fill="url(#halo)"/><circle cx="920" cy="188" r="73" fill="#ffe2a1"/>"""
+              for _ in range(110):
+                  x,y=r.randrange(1200),r.randrange(195)
+                  if x>680 and (x-920)**2+(y-188)**2>80**2:art+=rect(x,y,2,2,'#e5e8ca')
+              art+=label(48,60,'PRABHAT KASHYAP   /   @prabhat-prog',23,'#b2f2d3')
+              art+=label(40,144,'Algorithm Forest',70,'#fff8de','font-weight="bold" letter-spacing="-4"')
+              art+=label(48,191,'28 DAYS OF GITHUB ACTIVITY',22,'#fff4d9')
+              art+='<g class="birds" stroke="#132f3d" stroke-width="3" fill="none">'
+              for x,y in [(698,169),(734,151),(763,167),(797,136),(716,187)]:
+                  art+=f'<path d="M{x} {y}q8 -2 13 6q5 -8 13 -6"/>'
+              art+='</g>'
+              for color,points in [('#68807e',[(0,265),(180,223),(322,277),(450,224),(574,268),(732,153),(854,247),(916,214),(972,243),(1100,142),(1200,216)]),('#375f64',[(0,209),(170,268),(280,239),(421,290),(590,237),(783,294),(885,258),(944,286),(1140,190),(1200,197)]),('#173f49',[(0,240),(250,304),(362,279),(670,329),(907,308),(1040,276),(1200,233)])]:
+                  line=[]
+                  for (x,y),(X,Y) in zip(points,points[1:]):
+                      for a in range(x,X,6):line.append((a,round(y+(Y-y)*(a-x)/(X-x))+r.randrange(-4,5)))
+                  art+='<polygon fill="'+color+'" points="0,350 '+' '.join(f'{a},{b}' for a,b in line)+' 1200,350"/>'
+                  if color=='#173f49':
+                      for a,b in line:art+=pine(a,b+6,14,r.randrange(10,34),color,color)
+              art+=rect(0,341,1200,126,'url(#lake)')
+              for _ in range(210):
+                  y=r.randrange(342,444);x=r.randrange(1200)
+                  art+=rect(x,y,r.randrange(3,36),1,'#a6c5af' if y<375 else '#549791')
+              for _ in range(90):
+                  y=r.randrange(341,437);x=920+int(r.gauss(0,16+(y-341)*.35))
+                  art+=rect(x,y,r.randrange(5,44),2,'#ffd28d')
+              art+='<path fill="#0b262e" d="M0 350Q160 393 365 415T760 420Q1030 417 1200 360V530H0Z"/>'
+              for x in range(0,1201,13):
+                  h=int(22+100*(abs(x-600)/600)**4)+r.randrange(0,42)
+                  art+=pine(x,431,48,h,'#10343b','#0b262e')
+              art+=rect(0,428,1200,102,'#0b262e')
+              for i,n in enumerate(counts):
+                  x=46+41*i
+                  if n:
+                      h=60+int(106*math.log1p(n)/math.log1p(max(counts)))
+                      art+=pine(x,455,39,h,'#9aefae','#38b7a0')
+                      art+=f'<circle cx="{x}" cy="{450-h}" r="4" fill="#ffd486"/>'
+                  else:
+                      art+=f'<path transform="translate({x} 453)" d="M0 0V-8Q-12 -8 -12 -17Q0 -17 0 -9Q1 -20 12 -20Q12 -10 2 -8V0" fill="#557e79"/>'
+              for _ in range(46):
+                  x,y=r.randrange(20,1180),r.randrange(355,427)
+                  art+=f'<g class="fly" style="animation-delay:-{r.random()*4:.2f}s"><circle cx="{x}" cy="{y}" r="5" fill="#ffdb6e" opacity=".14"/><circle cx="{x}" cy="{y}" r="1.8" fill="#ffe6a3"/></g>'
+              for k in range(4):
+                  x=28+287*k
+                  art+=rect(x,469,280,2,'#447b73')+label(x,504,date(dates[7*k])+'   /   '+str(sum(counts[7*k:7*k+7])),20,'#caf4d4')
+              return svg(1200,530,'Algorithm Forest. Each foreground tree marks an active day. Small sprouts mark zero. Totals below each week.',art+'</g>')
+
+          # Each frame follows a real swap. A held final frame separates the loops.
+          def sorting(kind):
+              a=[4,2,5,1,3]
+              frames=[a.copy()]
+              def swap(i,j):
+                  a[i],a[j]=a[j],a[i]
+                  frames.append(a.copy())
+              if kind=='Bubble':
+                  for endpos in range(4,0,-1):
+                      for j in range(endpos):
+                          if a[j]>a[j+1]:swap(j,j+1)
+              elif kind=='Selection':
+                  for i in range(4):
+                      j=min(range(i,5),key=a.__getitem__)
+                      if i!=j:swap(i,j)
+              else:
+                  for i in range(1,5):
+                      j=i
+                      while j and a[j-1]>a[j]:
+                          swap(j,j-1)
+                          j-=1
+              assert a==[1,2,3,4,5]
+              steps=len(frames)-1
+              frames+= [a.copy(),a.copy()]
+              css=''
+              art=rect(0,0,700,293,'#102f37')+label(26,39,kind+' sort',25)+label(470,38,str(steps)+' swaps',19,'#a0efce')
+              for n,c in enumerate(['#ffb681','#7ee3b3','#a4caff','#f8dc76','#c1b1f8'],1):
+                  rules=''
+                  for i,f in enumerate(frames):
+                      x=86+132*f.index(n)
+                      rules+=f'{100*i/len(frames):.4f}%,'+f'{100*(i+.42)/len(frames):.4f}%'+f'{{transform:translateX({x}px)}}'
+                  css+=f'@keyframes tree{n}{{{rules}100%{{transform:translateX({86+132*a.index(n)}px)}}}}#t{n}{{animation:tree{n} {len(frames)*1.35:.2f}s ease-in-out infinite}}'
+                  art+=f'<g id="t{n}" transform="translate({86+132*frames[0].index(n)} 0)">'+pine(0,224,80,40+27*n,c,c)+label(-8,260,str(n),26,c)+'</g>'
+              return svg(700,293,kind+' sort, from 4 2 5 1 3 to 1 2 3 4 5','<style>@media(prefers-reduced-motion:no-preference){'+css+'}</style>'+art),steps
+
+          Path('forest.svg').write_text(forest())
+          active=sum(n>0 for n in counts)
+          best=run=0
+          for n in counts:
+              run=run+1 if n else 0
+              best=max(best,run)
+          def amount(n,word):return str(n)+' '+word+('' if n==1 else 's')
+          def fold(title,content):
+              return '<details>\n<summary>'+title+'</summary>\n\n'+content+'\n\n</details>\n\n'
           start='<!-- commit-city:start -->'
           end='<!-- commit-city:end -->'
-          md=f'''{start}
-          ![Commit City, a 28-day skyline of GitHub contributions](city.svg)
-
-          **{sum(counts)} contributions** · **{sum(n>0 for n in counts)} active days** · [Repositories ↗]({base}?tab=repositories)
-
-          Each foreground building represents one day, oldest on the left. Open a week for exact counts.
-
-          <details>
-          <summary>☀️ See the city at sunrise</summary>
-
-          ![Sunrise over the same 28 days](city-day.svg)
-
-          </details>
-
-          '''
+          md=start+'\n![Algorithm Forest, a 28-day GitHub activity landscape](forest.svg)\n\n'
+          md+=f'**{amount(sum(counts),"contribution")}** · {amount(active,"active day")} · Longest run in this window · {amount(best,"day")}\n\n'
+          md+='Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.\n\n'
+          md+='[Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories]('+base+'?tab=repositories)\n\n'
+          md+='## Sorting lab\n\nFive trees start in the order **4, 2, 5, 1, 3**. Which algorithm moves the shortest tree to the front in its first swap? Open a trail to watch.\n\n'
+          for kind,desc in [('Bubble','Adjacent trees swap when the taller one is on the left. The first swap gives **2, 4, 5, 1, 3**.'),('Insertion','Each new tree moves left until it fits the sorted group. This version uses adjacent swaps. Its first swap gives **2, 4, 5, 1, 3**.'),('Selection','**This one.** It finds the minimum in the unsorted group and swaps it into the first free position. The first swap gives **1, 2, 5, 4, 3**.')]:
+              image,steps=sorting(kind)
+              file='forest-'+kind.lower()+'.svg'
+              Path(file).write_text(image)
+              md+=fold('Watch '+kind.lower()+' sort',f'![{kind} sort animation, ending at 1 2 3 4 5]({file})\n\n{desc} This input takes **{steps} swaps**.')
+          md+='## Projects\n\n'
+          md+=fold('CropWise · Comparing market offers','A farmer gets ₹100 more per quintal on a ten-quintal sale, but the extra trip costs ₹1,200. The nearer buyer leaves the farmer ₹200 ahead.\n\n[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/cropwise)')
+          md+=fold('TraceDoc · Reviewing document differences','A certificate issue date and an application submission date describe different events. A reviewer needs context before flagging the difference.\n\n[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)')
+          md+=fold('Developer terminal · Open commands',fold('<code>whoami</code>','Prabhat Kashyap · Computer science student')+fold('<code>skills</code>','C++ · Python · JavaScript · HTML · CSS · Git')+fold('<code>practice</code>','[Codeforces problemset](https://codeforces.com/problemset) · [LeetCode problems](https://leetcode.com/problemset/)'))
+          md+=f'## Activity\n\n{dates[0]} to {dates[-1]} UTC · GitHub contribution calendar\n\n'
           for i in reversed(range(4)):
-              a=i*7
-              md+=f'<details>\n<summary><b>{date(dates[a])} – {date(dates[a+6])}</b> · {sum(counts[a:a+7])} contributions</summary>\n\n'
-              md+='| '+' | '.join(f'[{d.day:02d} {d.strftime("%a")}]({url(d)})' for d in dates[a:a+7])+' |\n'
-              md+='|'+':---:|'*7+'\n| '+' | '.join(str(n) for n in counts[a:a+7])+' |\n\n</details>\n\n'
-          md+='''## Selected team projects
-
-          **[CropWise ↗](https://github.com/prabhatkashyap1001-lgtm/cropwise)** · Compare what farmers keep after market costs.
-
-          <details>
-          <summary>When does the higher offer lose?</summary>
-
-          For 10 quintals, an extra ₹100 per quintal earns ₹1,000. If the trip costs ₹1,200 more, the nearer market still wins by ₹200.
-
-          </details>
-
-          **[TraceDoc ↗](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)** · Review document differences in context.
-
-          <details>
-          <summary>When can two different dates both be correct?</summary>
-
-          A submission date and an issue date describe different events. Checking whether they must match is the first step before flagging a discrepancy.
-
-          </details>
-
-          <sub>GitHub contribution calendar · Updated daily in UTC</sub>
-          '''+end
+              rows='\n'.join(f'- [{d:%a %d %b}]({url(d)}) · {amount(n,"contribution")}' for d,n in zip(dates[i:i+7],counts[i:i+7]))
+              md+=fold(date(dates[i])+' – '+date(dates[i+6])+' · '+amount(sum(counts[i:i+7]),'contribution'),rows)
+          md+=fold('Switch scenery · Commit City at night','![Animated night skyline](city.svg)')
+          md+=fold('Switch scenery · Commit City at sunrise','![Animated sunrise skyline](city-day.svg)')
+          md+=end
           p=Path('README.md')
           old=p.read_text() if p.exists() else ''
-          if old.strip()=='## Hi there 👋': old=''
           if start in old or end in old:
               if old.count(start)!=1 or old.count(end)!=1 or old.index(start)>old.index(end):
                   raise ValueError('Check the commit-city markers in README.md')
-              old=old[:old.index(start)]+md+old[old.index(end)+len(end):]
-          elif old.strip() in ('','# prabhat-prog'):
-              old=md+'\n'
+              old=old.split(start)[0]+md+old.split(end)[1]
           else:
               old=md+'\n\n'+old
           p.write_text(old)
@@ -159,6 +238,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md city.svg city-day.svg
-          git diff --cached --quiet || git commit -m "Refresh Commit City"
+          git add README.md city.svg city-day.svg forest.svg forest-bubble.svg forest-insertion.svg forest-selection.svg
+          git diff --cached --quiet || git commit -m "Refresh Algorithm Forest"
           git push
+
