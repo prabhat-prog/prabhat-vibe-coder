@@ -1,11 +1,33 @@
 <!-- commit-city:start -->
 ![Algorithm Forest, a 28-day GitHub activity landscape](forest.svg)
 
-**6 contributions** · 1 active day · Longest run in this window · 1 day
+**0 contributions** · 0 active days · Longest run in this window · 0 days
 
 Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.
 
-[Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
+[Coding dashboard](#coding-dashboard) · [Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
+
+## Coding dashboard
+
+<a href="https://codeforces.com/profile/Prabhat_Kashyap"><img width="49%" src="forest-codeforces.svg" alt="Codeforces Prabhat_Kashyap, rating 613, solved 48"/></a> <a href="https://leetcode.com/u/prabhat08/"><img width="49%" src="forest-leetcode.svg" alt="LeetCode prabhat08, solved 87, contest rating 1414"/></a>
+
+[Codeforces · Prabhat_Kashyap](https://codeforces.com/profile/Prabhat_Kashyap) · [LeetCode · prabhat08](https://leetcode.com/u/prabhat08/)
+
+<details>
+<summary>Read the charts and check refresh dates</summary>
+
+Dates are the last successful public reads in UTC. Older values stay visible when a refresh fails. A dash means unavailable or unrated. The line follows up to 20 rated contests in order. The bars count submissions, including repeat attempts, from oldest to newest.
+
+- Codeforces rating and rank · 2026-12-05
+- Rated contests · 2026-12-05
+- Distinct accepted Codeforces problems · 2026-12-05
+- LeetCode difficulty counts · 2026-12-05
+- LeetCode contest rating · 2026-12-05
+- LeetCode submissions · 2026-12-05
+
+Recent Codeforces ratings · 370 → 613
+
+</details>
 
 ## Sorting lab
 
@@ -78,7 +100,7 @@ C++ · Python · JavaScript · HTML · CSS · Git
 <details>
 <summary><code>practice</code></summary>
 
-[Codeforces problemset](https://codeforces.com/problemset) · [LeetCode problems](https://leetcode.com/problemset/)
+[Codeforces · Prabhat_Kashyap](https://codeforces.com/profile/Prabhat_Kashyap) · [LeetCode · prabhat08](https://leetcode.com/u/prabhat08/)
 
 </details>
 
