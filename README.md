@@ -18,12 +18,12 @@ Read the foreground from left to right. A sprout marks a quiet day. Taller trees
 
 Dates are the last successful public reads in UTC. Older values stay visible when a refresh fails. A dash means unavailable or unrated. The line follows up to 20 rated contests in order. The bars count submissions, including repeat attempts, from oldest to newest.
 
-- Codeforces rating and rank · 2026-12-05
-- Rated contests · 2026-12-05
-- Distinct accepted Codeforces problems · 2026-12-05
-- LeetCode difficulty counts · 2026-12-05
-- LeetCode contest rating · 2026-12-05
-- LeetCode submissions · 2026-12-05
+- Codeforces rating and rank · 2026-12-06
+- Rated contests · 2026-12-06
+- Distinct accepted Codeforces problems · 2026-12-06
+- LeetCode difficulty counts · 2026-12-06
+- LeetCode contest rating · 2026-12-06
+- LeetCode submissions · 2026-12-06
 
 Recent Codeforces ratings · 370 → 613
 
@@ -110,7 +110,20 @@ C++ · Python · JavaScript · HTML · CSS · Git
 
 ## Activity
 
-2026-11-08 to 2026-12-05 UTC · GitHub contribution calendar
+2026-11-09 to 2026-12-06 UTC · GitHub contribution calendar
+
+<details>
+<summary>12 Nov – 18 Nov · 0 contributions</summary>
+
+- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
+- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
+- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
+- [Sun 15 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) · 0 contributions
+- [Mon 16 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-16&to=2026-11-16) · 0 contributions
+- [Tue 17 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-17&to=2026-11-17) · 0 contributions
+- [Wed 18 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-18&to=2026-11-18) · 0 contributions
+
+</details>
 
 <details>
 <summary>11 Nov – 17 Nov · 0 contributions</summary>
@@ -148,19 +161,6 @@ C++ · Python · JavaScript · HTML · CSS · Git
 - [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
 - [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
 - [Sun 15 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-15&to=2026-11-15) · 0 contributions
-
-</details>
-
-<details>
-<summary>08 Nov – 14 Nov · 0 contributions</summary>
-
-- [Sun 08 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-08&to=2026-11-08) · 0 contributions
-- [Mon 09 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-09&to=2026-11-09) · 0 contributions
-- [Tue 10 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-10&to=2026-11-10) · 0 contributions
-- [Wed 11 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-11&to=2026-11-11) · 0 contributions
-- [Thu 12 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-12&to=2026-11-12) · 0 contributions
-- [Fri 13 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-13&to=2026-11-13) · 0 contributions
-- [Sat 14 Nov](https://github.com/prabhat-prog?tab=overview&from=2026-11-14&to=2026-11-14) · 0 contributions
 
 </details>
 
