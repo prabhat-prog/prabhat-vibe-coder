@@ -5,7 +5,7 @@
 
 Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.
 
-[Coding dashboard](#coding-dashboard) · [Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
+[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
 
 ## Coding dashboard
 
@@ -181,3 +181,53 @@ C++ · Python · JavaScript · HTML · CSS · Git
 <!-- commit-city:end -->
 
 # prabhat-vibe-coder
+
+## Tech stack
+
+<!-- forest-tools:start -->
+![My tech stack. A firefly visits C, C++, Python, HTML, CSS, JavaScript, PHP, Git and Firebase.](forest-tools.svg)
+
+<details>
+<summary>How many trees would grow from <code>[0, 2, 0, 5, 1]</code>?</summary>
+
+**Three trees and two sprouts.** Each positive number marks one active day. Adding the numbers gives eight contributions.
+
+<details>
+<summary>Try it in Python</summary>
+
+```python
+days = [0, 2, 0, 5, 1]
+print(sum(n > 0 for n in days))  # 3 trees
+```
+
+</details>
+
+<details>
+<summary>Try it in C++</summary>
+
+```cpp
+#include <iostream>
+
+int main() {
+    int days[] = {0, 2, 0, 5, 1};
+    int trees = 0;
+    for (int n : days)
+        if (n > 0) ++trees;
+    std::cout << trees;
+}
+```
+
+</details>
+
+<details>
+<summary>Try it in JavaScript</summary>
+
+```js
+const days = [0, 2, 0, 5, 1];
+console.log(days.filter(n => n > 0).length); // 3 trees
+```
+
+</details>
+
+</details>
+<!-- forest-tools:end -->
