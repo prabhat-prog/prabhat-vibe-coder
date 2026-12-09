@@ -223,3 +223,68 @@ console.log(days.filter(n => n > 0).length); // 3 trees
 
 </details>
 <!-- forest-tools:end -->
+---
+
+<h2 align="center">🌲 The Binary Search Forest</h2>
+
+<p align="center">
+  🌲　🌳　🌲　🌳　🌲　🌳　🌲
+  <br>
+  1　　 2　　 3　　 4　　 5　　 6　　 7
+</p>
+
+<p align="center">
+  A firefly is hiding behind one of these trees.
+  Can you find it in three guesses?
+</p>
+
+<details>
+<summary>🎮 Start the game</summary>
+
+### Round 1 — Choose the middle tree
+
+<details>
+<summary>🌳 Inspect Tree 4</summary>
+
+The firefly is somewhere to your right.
+
+Remaining trees: **5, 6, 7**
+
+<details>
+<summary>🌲 Inspect Tree 5</summary>
+
+Think like a binary search algorithm.
+Choose the middle of the remaining range first.
+
+</details>
+
+<details>
+<summary>🌳 Inspect Tree 6</summary>
+
+You're close! The firefly is to your left.
+
+<details>
+<summary>🌲 Inspect Tree 5</summary>
+
+## ✨ You found the firefly!
+
+🏆 Forest cleared in 3 guesses.
+
+**Algorithm:** Binary Search  
+**Time complexity:** O(log n)  
+**Space complexity:** O(1) using iteration
+
+</details>
+
+</details>
+
+<details>
+<summary>🌲 Inspect Tree 7</summary>
+
+You skipped the middle tree. Try again!
+
+</details>
+
+</details>
+
+</details>
