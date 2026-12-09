@@ -1,7 +1,7 @@
 <!-- commit-city:start -->
 ![Prabhat Kashyap · Algorithm Forest · 28 days of GitHub activity](forest.svg)
 
-**9 commits** · 3 active days · Longest run in this window · 2 days
+**10 commits** · 3 active days · Longest run in this window · 2 days
 
 <sub>Source for both charts · My commits on main in prabhat-vibe-coder</sub>
 
@@ -94,7 +94,7 @@ C++ · Python · JavaScript · HTML · CSS · Git
 
 ## Contribution snake
 
-![Snake crossing 26 weeks of GitHub activity](forest-snake.svg)
+![Snake crossing 26 weeks of GitHub activity](forest-snake.svg?v=2)
 
 The snake visits every day, moving down one week and up the next. Green cells mark active days. The snake collects the dots and leaves the counts intact.
 
@@ -102,47 +102,49 @@ The snake visits every day, moving down one week and up the next. Green cells ma
 
 2026-11-12 to 2026-12-09 UTC · My commits on main in prabhat-vibe-coder
 
-<details>
-<summary>15 Nov – 21 Nov · 0 commits</summary>
+🟩 Active day · ⬛ Quiet day · Open a week for daily counts.
 
-- [Sun 15 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Mon 16 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Tue 17 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Wed 18 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+<details>
+<summary>⬛⬛🟩🟩⬛⬛🟩 03 Dec – 09 Dec · 10 commits</summary>
+
+- [Thu 03 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Fri 04 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Sat 05 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 6 commits
+- [Sun 06 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 1 commit
+- [Mon 07 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Tue 08 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Wed 09 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 3 commits
+
+</details>
+
+<details>
+<summary>⬛⬛⬛⬛⬛⬛⬛ 26 Nov – 02 Dec · 0 commits</summary>
+
+- [Thu 26 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Fri 27 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Sat 28 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Sun 29 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Mon 30 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Tue 01 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Wed 02 Dec](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+
+</details>
+
+<details>
+<summary>⬛⬛⬛⬛⬛⬛⬛ 19 Nov – 25 Nov · 0 commits</summary>
+
 - [Thu 19 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
 - [Fri 20 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
 - [Sat 21 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Sun 22 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Mon 23 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Tue 24 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
+- [Wed 25 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
 
 </details>
 
 <details>
-<summary>14 Nov – 20 Nov · 0 commits</summary>
-
-- [Sat 14 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Sun 15 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Mon 16 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Tue 17 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Wed 18 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Thu 19 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Fri 20 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-
-</details>
-
-<details>
-<summary>13 Nov – 19 Nov · 0 commits</summary>
-
-- [Fri 13 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Sat 14 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Sun 15 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Mon 16 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Tue 17 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Wed 18 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-- [Thu 19 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
-
-</details>
-
-<details>
-<summary>12 Nov – 18 Nov · 0 commits</summary>
+<summary>⬛⬛⬛⬛⬛⬛⬛ 12 Nov – 18 Nov · 0 commits</summary>
 
 - [Thu 12 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
 - [Fri 13 Nov](https://github.com/prabhat-prog/prabhat-vibe-coder/commits/main/?author=prabhat-prog) · 0 commits
