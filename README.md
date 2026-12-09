@@ -282,7 +282,17 @@ You're close! The firefly is to your left.
 <summary>🌲 Inspect Tree 7</summary>
 
 You skipped the middle tree. Try again!
+<h2 align="center">🌲 Forest Arcade</h2>
 
+<p align="center">
+  Seven trees. Three guesses. One hidden firefly.
+</p>
+
+<p align="center">
+  <a href="https://prabhat-prog.github.io/prabhat-vibe-coder/forest-game.html">
+    <img src="https://img.shields.io/badge/▶_PLAY_NOW-Find_the_Firefly-00C853?style=for-the-badge">
+  </a>
+</p>
 </details>
 
 </details>
