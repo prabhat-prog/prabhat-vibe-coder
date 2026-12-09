@@ -36,9 +36,38 @@ jobs:
           if data.get('errors'): raise RuntimeError('GitHub did not return a complete calendar')
           weeks=data['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
           bydate={d['date']:int(d['contributionCount']) for w in weeks for d in w['contributionDays']}
+          # Keep each chart on one consistent source. Never add commits to calendar totals.
+          unit='contribution'
+          source_label='GitHub contribution calendar'
+          repository=base+'/prabhat-vibe-coder'
+          window=[(today-timedelta(days=i)).isoformat() for i in range(182)]
+          if all(bydate[d]==0 for d in window):
+              per_day=dict.fromkeys(window,0)
+              seen=set()
+              endpoint='https://api.github.com/repos/prabhat-prog/prabhat-vibe-coder/commits'
+              for page in range(1,101):
+                  address=endpoint+f'?sha=main&author=prabhat-prog&per_page=100&page={page}&since={window[-1]}T00:00:00Z'
+                  request=urllib.request.Request(address,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'AlgorithmForest'})
+                  with urllib.request.urlopen(request,timeout=30) as response:
+                      items=json.load(response)
+                  for item in items:
+                      if (item.get('author') or {}).get('login','').lower()!=user.lower() or item['sha'] in seen:
+                          continue
+                      seen.add(item['sha'])
+                      stamp=item['commit']['author']['date']
+                      key=datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(timezone.utc).date().isoformat()
+                      if key in per_day:per_day[key]+=1
+                  if len(items)<100:break
+              else:
+                  raise ValueError('Incomplete commit history. Keeping previous charts.')
+              if sum(per_day.values()):
+                  bydate=per_day
+                  unit='commit'
+                  source_label='My commits on main in prabhat-vibe-coder'
+          print('Forest and snake source:',source_label)
           counts=[bydate[d.isoformat()] for d in dates]
           def date(d):return d.strftime('%d %b')
-          def url(d):return f'{base}?tab=overview&from={d}&to={d}'
+          def url(d):return (repository+'/commits/main/?author='+user) if unit=='commit' else f'{base}?tab=overview&from={d}&to={d}'
           def rect(x,y,w,h,c):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
           def label(x,y,s,size,color='#fff0da',extra=''):
               return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" {extra}>{escape(str(s))}</text>'
@@ -130,7 +159,7 @@ jobs:
               palette=['#24464a','#246c58','#409f73','#73cb8b','#b8ed96']
               art='<rect width="1080" height="448" rx="20" fill="#0b262e"/>'
               art+=label(36,52,'Contribution snake',32,'#fff1d3','font-weight="bold"')
-              art+=label(1040,50,amount(sum(values),'contribution'),22,'#afeac1','text-anchor="end"')
+              art+=label(1040,50,amount(sum(values),unit),22,'#afeac1','text-anchor="end"')
               art+=label(36,89,f'{days[0]} to {days[-1]} UTC',19,'#b7d6cd')
               for j in range(7):
                   art+=label(34,144+34*j,days[j].strftime('%a'),16,'#a7c9c4')
@@ -173,7 +202,7 @@ jobs:
                   x=510+108*i
                   art+=rect(x,395,20,20,palette[i])+label(x+29,411,v,18,'#cbe6dd')
               style='<style>'+''.join(css)+'@media(prefers-reduced-motion:no-preference){'+''.join(motion)+'}</style>'
-              return svg(1080,448,'A snake visits 26 weeks of GitHub contributions, one column per week.',style+art),sum(values)
+              return svg(1080,448,'A snake visits 26 weeks of GitHub activity, one column per week.',style+art),sum(values)
 
           def forest():
               r=random.Random(37)
@@ -277,8 +306,9 @@ jobs:
           start='<!-- commit-city:start -->'
           end='<!-- commit-city:end -->'
           md=start+'\n![Prabhat Kashyap · Algorithm Forest · 28 days of GitHub activity](forest.svg)\n\n'
-          md+=f'**{amount(sum(counts),"contribution")}** · {amount(active,"active day")} · Longest run in this window · {amount(best,"day")}\n\n'
-          md+='Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.\n\n'
+          md+=f'**{amount(sum(counts),unit)}** · {amount(active,"active day")} · Longest run in this window · {amount(best,"day")}\n\n'
+          md+=f'<sub>Source for both charts · {source_label}</sub>\n\n'
+          md+='Read the foreground from left to right. A sprout marks a quiet day. Taller trees mark busier days. Each label shows the week’s start and total.\n\n'
           md+='[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [About me](#about-me) · [Snake](#contribution-snake) · [Activity](#activity) · [Repositories]('+base+'?tab=repositories)\n\n'
           import time
           from urllib.parse import urlencode
@@ -410,11 +440,11 @@ jobs:
           snake_art,snake_total=contribution_snake()
           Path('forest-snake.svg').write_text(snake_art)
           md+='## Contribution snake\n\n![Snake crossing 26 weeks of GitHub activity](forest-snake.svg)\n\n'
-          md+='The snake visits every day, moving down one week and up the next. Green cells show contributions. The snake collects the dots and leaves the counts intact.\n\n'
-          md+=f'## Activity\n\n{dates[0]} to {dates[-1]} UTC · GitHub contribution calendar\n\n'
+          md+='The snake visits every day, moving down one week and up the next. Green cells mark active days. The snake collects the dots and leaves the counts intact.\n\n'
+          md+=f'## Activity\n\n{dates[0]} to {dates[-1]} UTC · {source_label}\n\n'
           for i in reversed(range(4)):
-              rows='\n'.join(f'- [{d:%a %d %b}]({url(d)}) · {amount(n,"contribution")}' for d,n in zip(dates[i:i+7],counts[i:i+7]))
-              md+=fold(date(dates[i])+' – '+date(dates[i+6])+' · '+amount(sum(counts[i:i+7]),'contribution'),rows)
+              rows='\n'.join(f'- [{d:%a %d %b}]({url(d)}) · {amount(n,unit)}' for d,n in zip(dates[i:i+7],counts[i:i+7]))
+              md+=fold(date(dates[i])+' – '+date(dates[i+6])+' · '+amount(sum(counts[i:i+7]),unit),rows)
           md+=fold('Switch scenery · Commit City at night','![Animated night skyline](city.svg)')
           md+=fold('Switch scenery · Commit City at sunrise','![Animated sunrise skyline](city-day.svg)')
           md+=end
@@ -441,7 +471,7 @@ jobs:
           <details>
           <summary>How many trees would grow from <code>[0, 2, 0, 5, 1]</code>?</summary>
           
-          **Three trees and two sprouts.** Each positive number marks one active day. Adding the numbers gives eight contributions.
+          **Three trees and two sprouts.** Each positive number marks one active day. The five example values add up to eight.
           
           <details>
           <summary>Try it in Python</summary>
@@ -536,6 +566,7 @@ jobs:
           git add forest-snake.svg forest-tools.svg forest-stats.json forest-codeforces.svg forest-leetcode.svg README.md city.svg city-day.svg forest.svg forest-bubble.svg forest-insertion.svg forest-selection.svg
           git diff --cached --quiet || git commit -m "Refresh Algorithm Forest"
           git push
+
 
 
 
