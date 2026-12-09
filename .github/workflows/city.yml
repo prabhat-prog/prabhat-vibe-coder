@@ -156,7 +156,7 @@ jobs:
           def contribution_snake():
               days=[today-timedelta(days=i) for i in reversed(range(182))]
               values=[bydate[d.isoformat()] for d in days]
-              palette=['#24464a','#246c58','#409f73','#73cb8b','#b8ed96']
+              palette=['#263b46','#30cf7a','#55e78a','#98fa73','#d1ff95']
               art='<rect width="1080" height="448" rx="20" fill="#0b262e"/>'
               art+=label(36,52,'Contribution snake',32,'#fff1d3','font-weight="bold"')
               art+=label(1040,50,amount(sum(values),unit),22,'#afeac1','text-anchor="end"')
@@ -177,7 +177,7 @@ jobs:
                       v=values[k]
                       level=0 if not v else 1 if v<=2 else 2 if v<=5 else 3 if v<=9 else 4
                       path.append((x,y))
-                      art+=f'<rect x="{x-14}" y="{y-13}" width="28" height="26" rx="5" fill="{palette[level]}"/>'
+                      art+=f'<rect x="{x-14}" y="{y-13}" width="28" height="26" rx="5" fill="{palette[level]}" stroke="{"#d7ffcd" if v else "none"}" stroke-width="1.6"><title>{days[k]} · {amount(v,unit)}</title></rect>'
                       if v:
                           art+=f'<circle id="seed{k}" cx="{x}" cy="{y}" r="4" fill="#09252b"/>'
                           t=(len(path)-1)*100/196
@@ -197,7 +197,7 @@ jobs:
                   art+=f'<g class="segment" style="animation-delay:{delay:.2f}s" transform="translate({x} {y})"><circle r="{radius}" fill="{color}" stroke="#132d32" stroke-width="1"/>'
                   if i==0:art+='<circle cx="-4" cy="-2" r="2" fill="#12262b"/><circle cx="4" cy="-2" r="2" fill="#12262b"/><path d="M-4 4Q0 8 4 4" fill="none" stroke="#12262b" stroke-width="1.5"/>'
                   art+='</g>'
-              art+=label(36,410,'26 weeks',19,'#caf3d7')
+              art+=label(36,410,f'26 weeks  /  {sum(v>0 for v in values)} active days',19,'#caf3d7')
               for i,v in enumerate(['0','1–2','3–5','6–9','10+']):
                   x=510+108*i
                   art+=rect(x,395,20,20,palette[i])+label(x+29,411,v,18,'#cbe6dd')
@@ -439,12 +439,13 @@ jobs:
           md+=fold('Developer terminal · Open commands',fold('<code>whoami</code>','Prabhat Kashyap · Computer science student')+fold('<code>skills</code>','C++ · Python · JavaScript · HTML · CSS · Git')+fold('<code>practice</code>','[Codeforces · Prabhat_Kashyap](https://codeforces.com/profile/Prabhat_Kashyap) · [LeetCode · prabhat08](https://leetcode.com/u/prabhat08/)'))
           snake_art,snake_total=contribution_snake()
           Path('forest-snake.svg').write_text(snake_art)
-          md+='## Contribution snake\n\n![Snake crossing 26 weeks of GitHub activity](forest-snake.svg)\n\n'
+          md+='## Contribution snake\n\n![Snake crossing 26 weeks of GitHub activity](forest-snake.svg?v=2)\n\n'
           md+='The snake visits every day, moving down one week and up the next. Green cells mark active days. The snake collects the dots and leaves the counts intact.\n\n'
           md+=f'## Activity\n\n{dates[0]} to {dates[-1]} UTC · {source_label}\n\n'
-          for i in reversed(range(4)):
+          md+='🟩 Active day · ⬛ Quiet day · Open a week for daily counts.\n\n'
+          for i in range(21,-1,-7):
               rows='\n'.join(f'- [{d:%a %d %b}]({url(d)}) · {amount(n,unit)}' for d,n in zip(dates[i:i+7],counts[i:i+7]))
-              md+=fold(date(dates[i])+' – '+date(dates[i+6])+' · '+amount(sum(counts[i:i+7]),unit),rows)
+              md+=fold(''.join('🟩' if n else '⬛' for n in counts[i:i+7])+' '+date(dates[i])+' – '+date(dates[i+6])+' · '+amount(sum(counts[i:i+7]),unit),rows)
           md+=fold('Switch scenery · Commit City at night','![Animated night skyline](city.svg)')
           md+=fold('Switch scenery · Commit City at sunrise','![Animated sunrise skyline](city-day.svg)')
           md+=end
@@ -566,6 +567,7 @@ jobs:
           git add forest-snake.svg forest-tools.svg forest-stats.json forest-codeforces.svg forest-leetcode.svg README.md city.svg city-day.svg forest.svg forest-bubble.svg forest-insertion.svg forest-selection.svg
           git diff --cached --quiet || git commit -m "Refresh Algorithm Forest"
           git push
+
 
 
 
