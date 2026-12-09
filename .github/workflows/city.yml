@@ -102,6 +102,79 @@ jobs:
           def pine(x,y,w,h,light,shade):
               return f'<g transform="translate({x} {y}) scale({w/40:.4f} {h/100:.4f})">'+rect(-2,-24,4,24,shade)+f'<path fill="{light}" d="M0 -100L-10 -68H-5L-15 -46H-8L-20 -18L0 -22L20 -18L8 -46H15L5 -68H10Z"/><path fill="{shade}" d="M0 -100V-22L20 -18L8 -46H15L5 -68H10Z"/></g>'
 
+          def introduction():
+              phrases=["Hi, I'm Prabhat Kashyap.","I study computer science.","Explore algorithms with me."]
+              css=['.line{opacity:0}.first{opacity:1}']
+              motion=['.line,.first{opacity:0}.letter{opacity:0}']
+              body=''
+              for i,phrase in enumerate(phrases):
+                  start=i*100/3
+                  stop=start+100/3
+                  css.append(f'@keyframes show{i}{{{start:.5f}%,{stop-2:.5f}%{{opacity:1}}{stop-.1:.5f}%{{opacity:0}}}}')
+                  motion.append(f'#line{i}{{animation:show{i} 15s linear infinite}}')
+                  body+=f'<g class="line {"first" if i==0 else ""}" id="line{i}">'
+                  for j,ch in enumerate(phrase):
+                      if ch==' ':continue
+                      t=start+12*j/len(phrase)
+                      name=f'char{i}_{j}'
+                      css.append(f'@keyframes {name}{{0%{{opacity:0}}{t+.01:.5f}%,100%{{opacity:1}}}}')
+                      motion.append(f'#{name}{{animation:{name} 15s step-end infinite}}')
+                      body+=label(48+16*j,191,ch,26,'#fff4d9',f'id="{name}" class="letter"')
+                  body+='</g>'
+              # Keep a readable still frame when animation is disabled.
+              return '<style>'+''.join(css)+'@media(prefers-reduced-motion:no-preference){'+''.join(motion)+'}</style>'+body
+
+          def contribution_snake():
+              days=[today-timedelta(days=i) for i in reversed(range(182))]
+              values=[bydate[d.isoformat()] for d in days]
+              palette=['#24464a','#246c58','#409f73','#73cb8b','#b8ed96']
+              art='<rect width="1080" height="448" rx="20" fill="#0b262e"/>'
+              art+=label(36,52,'Contribution snake',32,'#fff1d3','font-weight="bold"')
+              art+=label(1040,50,amount(sum(values),'contribution'),22,'#afeac1','text-anchor="end"')
+              art+=label(36,89,f'{days[0]} to {days[-1]} UTC',19,'#b7d6cd')
+              for j in range(7):
+                  art+=label(34,144+34*j,days[j].strftime('%a'),16,'#a7c9c4')
+              path=[]
+              css=[]
+              motion=[]
+              # Columns are consecutive weeks. The snake alternates down and up.
+              for col in range(26):
+                  x=108+36*col
+                  if col%5==0:
+                      art+=label(x,115,days[7*col].strftime('%d %b'),15,'#afd1c7','text-anchor="middle"')
+                  for row in (range(7) if col%2==0 else reversed(range(7))):
+                      y=139+34*row
+                      k=7*col+row
+                      v=values[k]
+                      level=0 if not v else 1 if v<=2 else 2 if v<=5 else 3 if v<=9 else 4
+                      path.append((x,y))
+                      art+=f'<rect x="{x-14}" y="{y-13}" width="28" height="26" rx="5" fill="{palette[level]}"/>'
+                      if v:
+                          art+=f'<circle id="seed{k}" cx="{x}" cy="{y}" r="4" fill="#09252b"/>'
+                          t=(len(path)-1)*100/196
+                          css.append(f'@keyframes eat{k}{{0%{{opacity:1}}{t+.01:.5f}%,98%{{opacity:0}}100%{{opacity:1}}}}')
+                          motion.append(f'#seed{k}{{animation:eat{k} 29.4s step-end infinite}}')
+              assert len(set(path))==182
+              # Every segment follows the same path with a short delay.
+              route=''.join(f'{i*100/196:.5f}%{{transform:translate({x}px,{y}px)}}' for i,(x,y) in enumerate(path))
+              css.append('@keyframes crawl{'+route+'100%{transform:translate(1008px,139px)}}')
+              css.append('@keyframes reset{0%{opacity:0}1%,94%{opacity:1}96%,100%{opacity:0}}')
+              motion.append('.segment{animation:crawl 29.4s linear infinite,reset 29.4s linear infinite}')
+              for i in reversed(range(7)):
+                  x,y=path[6-i]
+                  radius=12-i
+                  color=['#ffe6a1','#ffbe67','#ffad58','#ff954b','#ef7947','#d86446','#ae5547'][i]
+                  delay=(i-6)*.15
+                  art+=f'<g class="segment" style="animation-delay:{delay:.2f}s" transform="translate({x} {y})"><circle r="{radius}" fill="{color}" stroke="#132d32" stroke-width="1"/>'
+                  if i==0:art+='<circle cx="-4" cy="-2" r="2" fill="#12262b"/><circle cx="4" cy="-2" r="2" fill="#12262b"/><path d="M-4 4Q0 8 4 4" fill="none" stroke="#12262b" stroke-width="1.5"/>'
+                  art+='</g>'
+              art+=label(36,410,'26 weeks',19,'#caf3d7')
+              for i,v in enumerate(['0','1–2','3–5','6–9','10+']):
+                  x=510+108*i
+                  art+=rect(x,395,20,20,palette[i])+label(x+29,411,v,18,'#cbe6dd')
+              style='<style>'+''.join(css)+'@media(prefers-reduced-motion:no-preference){'+''.join(motion)+'}</style>'
+              return svg(1080,448,'A snake visits 26 weeks of GitHub contributions, one column per week.',style+art),sum(values)
+
           def forest():
               r=random.Random(37)
               art="""<defs>
@@ -115,9 +188,9 @@ jobs:
               for _ in range(110):
                   x,y=r.randrange(1200),r.randrange(195)
                   if x>680 and (x-920)**2+(y-188)**2>80**2:art+=rect(x,y,2,2,'#e5e8ca')
-              art+=label(48,60,'PRABHAT KASHYAP   /   @prabhat-prog',23,'#b2f2d3')
+              art+=label(48,60,'@prabhat-prog   /   28 DAYS OF ACTIVITY',23,'#b2f2d3')
               art+=label(40,144,'Algorithm Forest',70,'#fff8de','font-weight="bold" letter-spacing="-4"')
-              art+=label(48,191,'28 DAYS OF GITHUB ACTIVITY',22,'#fff4d9')
+              art+=introduction()
               art+='<g class="birds" stroke="#132f3d" stroke-width="3" fill="none">'
               for x,y in [(698,169),(734,151),(763,167),(797,136),(716,187)]:
                   art+=f'<path d="M{x} {y}q8 -2 13 6q5 -8 13 -6"/>'
@@ -203,10 +276,10 @@ jobs:
               return '<details>\n<summary>'+title+'</summary>\n\n'+content+'\n\n</details>\n\n'
           start='<!-- commit-city:start -->'
           end='<!-- commit-city:end -->'
-          md=start+'\n![Algorithm Forest, a 28-day GitHub activity landscape](forest.svg)\n\n'
+          md=start+'\n![Prabhat Kashyap · Algorithm Forest · 28 days of GitHub activity](forest.svg)\n\n'
           md+=f'**{amount(sum(counts),"contribution")}** · {amount(active,"active day")} · Longest run in this window · {amount(best,"day")}\n\n'
           md+='Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.\n\n'
-          md+='[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories]('+base+'?tab=repositories)\n\n'
+          md+='[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [About me](#about-me) · [Snake](#contribution-snake) · [Activity](#activity) · [Repositories]('+base+'?tab=repositories)\n\n'
           import time
           from urllib.parse import urlencode
           CF='Prabhat_Kashyap'
@@ -332,10 +405,12 @@ jobs:
               file='forest-'+kind.lower()+'.svg'
               Path(file).write_text(image)
               md+=fold('Watch '+kind.lower()+' sort',f'![{kind} sort animation, ending at 1 2 3 4 5]({file})\n\n{desc} This input takes **{steps} swaps**.')
-          md+='## Projects\n\n'
-          md+=fold('CropWise · Comparing market offers','A farmer gets ₹100 more per quintal on a ten-quintal sale, but the extra trip costs ₹1,200. The nearer buyer leaves the farmer ₹200 ahead.\n\n[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/cropwise)')
-          md+=fold('TraceDoc · Reviewing document differences','A certificate issue date and an application submission date describe different events. A reviewer needs context before flagging the difference.\n\n[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)')
+          md+='## About me\n\n'
           md+=fold('Developer terminal · Open commands',fold('<code>whoami</code>','Prabhat Kashyap · Computer science student')+fold('<code>skills</code>','C++ · Python · JavaScript · HTML · CSS · Git')+fold('<code>practice</code>','[Codeforces · Prabhat_Kashyap](https://codeforces.com/profile/Prabhat_Kashyap) · [LeetCode · prabhat08](https://leetcode.com/u/prabhat08/)'))
+          snake_art,snake_total=contribution_snake()
+          Path('forest-snake.svg').write_text(snake_art)
+          md+='## Contribution snake\n\n![Snake crossing 26 weeks of GitHub activity](forest-snake.svg)\n\n'
+          md+='The snake visits every day, moving down one week and up the next. Green cells show contributions. The snake collects the dots and leaves the counts intact.\n\n'
           md+=f'## Activity\n\n{dates[0]} to {dates[-1]} UTC · GitHub contribution calendar\n\n'
           for i in reversed(range(4)):
               rows='\n'.join(f'- [{d:%a %d %b}]({url(d)}) · {amount(n,"contribution")}' for d,n in zip(dates[i:i+7],counts[i:i+7]))
@@ -458,7 +533,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add forest-tools.svg forest-stats.json forest-codeforces.svg forest-leetcode.svg README.md city.svg city-day.svg forest.svg forest-bubble.svg forest-insertion.svg forest-selection.svg
+          git add forest-snake.svg forest-tools.svg forest-stats.json forest-codeforces.svg forest-leetcode.svg README.md city.svg city-day.svg forest.svg forest-bubble.svg forest-insertion.svg forest-selection.svg
           git diff --cached --quiet || git commit -m "Refresh Algorithm Forest"
           git push
 
