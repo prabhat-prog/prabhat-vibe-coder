@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://prabhat-prog.github.io/prabhat-vibe-coder/forest-game.html"><img src="https://img.shields.io/badge/PLAY-Find_the_Firefly-17865A?style=for-the-badge" alt="Play Find the Firefly"></a>
+  <br>
+  <a href="https://prabhat-prog.github.io/prabhat-vibe-coder/forest-game.html"><strong>🎮 Open the game</strong></a> · Seven trees. Three guesses. One hidden firefly.
+</p>
+
 <!-- commit-city:start -->
 ![Prabhat Kashyap · Algorithm Forest · 28 days of GitHub activity](forest.svg)
 
@@ -282,17 +288,7 @@ You're close! The firefly is to your left.
 <summary>🌲 Inspect Tree 7</summary>
 
 You skipped the middle tree. Try again!
-<h2 align="center">🌲 Forest Arcade</h2>
 
-<p align="center">
-  Seven trees. Three guesses. One hidden firefly.
-</p>
-
-<p align="center">
-  <a href="https://prabhat-prog.github.io/prabhat-vibe-coder/forest-game.html">
-    <img src="https://img.shields.io/badge/▶_PLAY_NOW-Find_the_Firefly-00C853?style=for-the-badge">
-  </a>
-</p>
 </details>
 
 </details>
