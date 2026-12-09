@@ -1,11 +1,11 @@
 <!-- commit-city:start -->
-![Algorithm Forest, a 28-day GitHub activity landscape](forest.svg)
+![Prabhat Kashyap · Algorithm Forest · 28 days of GitHub activity](forest.svg)
 
 **0 contributions** · 0 active days · Longest run in this window · 0 days
 
 Read the foreground from left to right. A sprout marks a quiet day. Taller trees reflect more contributions. Each label shows the week’s start and total.
 
-[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [Projects](#projects) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
+[Coding dashboard](#coding-dashboard) · [Tech stack](#tech-stack) · [Sorting lab](#sorting-lab) · [About me](#about-me) · [Snake](#contribution-snake) · [Activity](#activity) · [Repositories](https://github.com/prabhat-prog?tab=repositories)
 
 ## Coding dashboard
 
@@ -60,25 +60,7 @@ Each new tree moves left until it fits the sorted group. This version uses adjac
 
 </details>
 
-## Projects
-
-<details>
-<summary>CropWise · Comparing market offers</summary>
-
-A farmer gets ₹100 more per quintal on a ten-quintal sale, but the extra trip costs ₹1,200. The nearer buyer leaves the farmer ₹200 ahead.
-
-[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/cropwise)
-
-</details>
-
-<details>
-<summary>TraceDoc · Reviewing document differences</summary>
-
-A certificate issue date and an application submission date describe different events. A reviewer needs context before flagging the difference.
-
-[Explore the team project](https://github.com/prabhatkashyap1001-lgtm/TraceDoc)
-
-</details>
+## About me
 
 <details>
 <summary>Developer terminal · Open commands</summary>
@@ -107,6 +89,12 @@ C++ · Python · JavaScript · HTML · CSS · Git
 
 
 </details>
+
+## Contribution snake
+
+![Snake crossing 26 weeks of GitHub activity](forest-snake.svg)
+
+The snake visits every day, moving down one week and up the next. Green cells show contributions. The snake collects the dots and leaves the counts intact.
 
 ## Activity
 
